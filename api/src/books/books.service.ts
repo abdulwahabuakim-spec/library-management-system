@@ -22,12 +22,25 @@ export class BooksService {
     });
   }
 
-  findAll() {
-    return this.prisma.book.findMany({ orderBy: { createdAt: 'desc' } });
+  async findAll(search?: string, genreId?: string) {
+    const where: any = {};
+    if (genreId && genreId !== '' && genreId !== 'all') where.genreId = Number(genreId);
+    if (search && search.trim() !== '') {
+      const s = search.trim();
+      where.OR = [
+        { title: { contains: s } },
+        { author: { contains: s } },
+      ];
+    }
+    return this.prisma.book.findMany({
+      where,
+      include: { genre: true },
+      orderBy: { title: 'asc' },
+    });
   }
 
   async findOne(id: string) {
-    const book = await this.prisma.book.findUnique({ where: { id: Number(id) } });
+    const book = await this.prisma.book.findUnique({ include: { genre: true },  where: { id: Number(id) } });
     if (!book) throw new NotFoundException('Book not found');
     return book;
   }
