@@ -13,8 +13,7 @@ export class AppController {
   @Get('health')
 healthCheck() {
   return {
-    status: 'ok',
-    message: 'API is healthy'
+    status: 'ok'
   };
 }
   }
