@@ -21,8 +21,8 @@ describe('Library API (e2e)', () => {
       password: 'pass1234',
       name: 'Tester',
     };
-    if (role) body.role = role;
     await request(app.getHttpServer()).post('/auth/register').send(body);
+    if (role) await prisma.user.update({ where: { email }, data: { role } });
     const res = await request(app.getHttpServer())
       .post('/auth/login')
       .send({ email, password: 'pass1234' });
@@ -61,6 +61,7 @@ describe('Library API (e2e)', () => {
   afterAll(async () => {
     await prisma.booking.deleteMany({ where: { spaceId } });
     await prisma.space.delete({ where: { id: spaceId } });
+    await prisma.user.deleteMany({ where: { email: { endsWith: `-${run}@test.com` } } });
     await app.close();
   });
 
