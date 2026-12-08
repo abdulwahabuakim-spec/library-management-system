@@ -10,8 +10,12 @@ export class AppController {
     return this.appService.getHello();
   }
 
-  @Get('health')
-  health() {
-    return { status: 'ok' };
-  }
+  @Get('healthy')
+healthCheck() {
+  return {
+    status: 'ok',
+    message: 'API is healthy'
+  };
 }
+  }
+
