@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
+import Reviews from '../components/Reviews';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -30,6 +31,7 @@ export default function BookDetail() {
       {book.description && <p>{book.description}</p>}
       {book.publishedYear && <p><b>Year:</b> {book.publishedYear}</p>}
       {book.isbn && <p><b>ISBN:</b> {book.isbn}</p>}
+      <Reviews bookId={book.id} />
     </div>
   );
 }

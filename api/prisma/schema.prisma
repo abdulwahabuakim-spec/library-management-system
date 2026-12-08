@@ -33,6 +33,7 @@ model User {
   bookings       Booking[]
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
+  reviews        Review[]
 }
 
 model Genre {
@@ -57,6 +58,7 @@ model Book {
   borrowRequests BorrowRequest[]
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
+  reviews        Review[]
 }
 
 model Borrow {
@@ -105,4 +107,18 @@ model Booking {
   endTime   String
   status    BookingStatus @default(CONFIRMED)
   createdAt DateTime      @default(now())
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  bookId    Int
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, bookId])
 }
