@@ -14,7 +14,7 @@ export class AuthService {
     if (exists) throw new ConflictException('Email already exists');
     const hash = await bcrypt.hash(dto.password, 10);
     const user = await this.prisma.user.create({
-      data: { email: dto.email, password: hash, name: dto.name, role: dto.role as any },
+      data: { email: dto.email, password: hash, name: dto.name },
     });
     const { password, ...rest } = user;
     return rest;
