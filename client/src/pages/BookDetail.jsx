@@ -1,3 +1,4 @@
+import LoadingMessage from '../components/LoadingMessage';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
@@ -18,7 +19,7 @@ export default function BookDetail() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <LoadingMessage />;
   if (error) return <p>{error} <Link to="/">Back</Link></p>;
   if (!book) return <p>Book not found.</p>;
 
