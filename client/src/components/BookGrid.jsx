@@ -1,3 +1,4 @@
+import LoadingMessage from './LoadingMessage';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import BookCard from './BookCard.jsx';
@@ -24,7 +25,7 @@ export default function BookGrid({ search, genreId, sort }) {
       .finally(() => setLoading(false));
   }, [search, genreId, sort]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <LoadingMessage />;
   if (error) return <p>{error}</p>;
   if (books.length === 0) return <p>No books found. Try a different search or genre.</p>;
 

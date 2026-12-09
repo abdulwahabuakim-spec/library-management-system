@@ -1,3 +1,4 @@
+import LoadingMessage from '../components/LoadingMessage';
 import { useEffect, useState } from 'react';
 import api from '../services_api';
 
@@ -13,7 +14,7 @@ export default function BooksPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p style={{ padding: 24 }}>Loading books...</p>;
+  if (loading) return <LoadingMessage />;
   if (error) return <p style={{ padding: 24 }}>{error}</p>;
 
   return (
