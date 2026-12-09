@@ -110,3 +110,4 @@ Unit tests cover the fine calculator and the review rating logic with a mocked P
 - The Book a Space page is a front-end form only. The booking API exists and is tested, but the page is not connected to it.
 - New accounts are always created as regular users. A librarian is made by changing the user's role in the database.
 - Deployment steps and the problems solved along the way are in [DEPLOYMENT.md](DEPLOYMENT.md).
+- The `web/` folder is a separate Next.js project from another assignment. It is not part of the library system and is not deployed with it.
